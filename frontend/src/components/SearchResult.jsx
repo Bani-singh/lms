@@ -6,6 +6,7 @@ const SearchResult = ({
   setSearchInput, 
   handleSubmit, 
   onReset, 
+  onTagClick,
   hasActiveSearch 
 }) => {
 
@@ -64,10 +65,11 @@ const SearchResult = ({
           {SearchText.map((item, index) => (
             <button
               key={index}
-              onClick={() => setSearchInput(item)}
+              type='button'
+              onClick={() => (onTagClick ? onTagClick(item) : setSearchInput(item))}
               className='px-4 py-2 bg-zinc-200 hover:bg-zinc-300 
               border border-zinc-300 rounded-lg text-sm font-medium 
-              text-zinc-800 transition-colors'
+              text-zinc-800 transition-colors cursor-pointer'
             >
               {item}
             </button>

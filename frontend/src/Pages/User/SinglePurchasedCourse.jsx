@@ -1,5 +1,5 @@
 import { useGetPurchaseCourse } from '@/hooks/course.hook'
-import React from 'react'
+import React, { useEffect, useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import {
   Accordion,
@@ -12,35 +12,42 @@ import { useGetComment } from '@/hooks/module.hook'
 import { useForm } from 'react-hook-form'
 import { useCreateComment } from '@/hooks/comment.hook'
 import { useCheckQuiz, useCreateQuiz } from '@/hooks/quiz.hook'
-import { MessageCircle, Send, PlayCircle, FileQuestion } from 'lucide-react'
-import { toast } from 'sonner'
+import { MessageCircle, Send, PlayCircle, FileQuestion, BookOpen, Bot } from 'lucide-react'
+import { Spinner } from '@/components/ui/spinner'
+import AiTutorChat from '@/components/AiTutorChat'
 
 const SinglePurchasedCourse = () => {
   const { register, handleSubmit, reset } = useForm()
   const navigate = useNavigate()
+  const [rightTab, setRightTab] = useState('content')
 
-  const { setModule, module } = useModuleStores()
+  const { setModule, clearModule, module } = useModuleStores()
   const { id } = useParams()
   const { data } = useGetPurchaseCourse(id)
+
+  useEffect(() => {
+    return () => clearModule()
+  }, [id, clearModule])
+
+  useEffect(() => {
+    if (data?.modules?.length && (!module || module.courseId !== id)) {
+      setModule(data.modules[0])
+    }
+  }, [data, id, module, setModule])
   
   const { data: getCommentsData } = useGetComment(module?._id)
-  const { data: CheckQuiz } = useCheckQuiz(module?._id)
+  const { data: CheckQuiz, isLoading: isCheckingQuiz } = useCheckQuiz(module?._id)
 
   const getQuizHandler = (quizId) => {
     navigate(`/quiz/${quizId}`)
   }
 
-  const { mutate: createQuiz } = useCreateQuiz()
+  const { mutate: createQuiz, isPending: isCreatingQuiz } = useCreateQuiz()
   const createQuizHandler = (moduleData) => {
-    createQuiz(
-      {
-        moduleId: moduleData._id,
-        content: moduleData.title
-      },
-      {
-        onSuccess: () => toast.success('Quiz created successfully!')
-      }
-    )
+    createQuiz({
+      moduleId: moduleData._id,
+      content: moduleData.title
+    })
   }
 
   const videoHandler = (moduleData) => {
@@ -57,14 +64,13 @@ const SinglePurchasedCourse = () => {
       {
         onSuccess: () => {
           reset()
-          toast.success('Comment posted!')
         }
       }
     )
   }
 
   return (
-    <div className="flex h-screen bg-slate-50">
+    <div className="flex h-[calc(100vh-12vh)] bg-slate-50">
       {/* Left - Video & Comments */}
       <div className="w-1/2 flex flex-col border-r border-slate-200">
         {/* Video Player */}
@@ -106,7 +112,7 @@ const SinglePurchasedCourse = () => {
                   </p>
                   <div className="flex items-center gap-2 mt-2">
                     <span className="text-xs text-slate-500">
-                      {item.user?.name || 'Anonymous'}
+                      {item.userId?.fullName || 'Anonymous'}
                     </span>
                     <span className="text-xs text-slate-400">•</span>
                     <span className="text-xs text-slate-500">
@@ -146,9 +152,50 @@ const SinglePurchasedCourse = () => {
         </div>
       </div>
 
-      {/* Right - Modules */}
-      <div className="w-1/2 bg-white overflow-y-auto">
-        <div className="p-8">
+      {/* Right - Course Content & AI Tutor */}
+      <div className="w-1/2 bg-white flex flex-col overflow-hidden">
+        {/* Tabs Header */}
+        <div className="px-6 pt-4 border-b border-slate-200 flex items-center gap-2 bg-slate-50/50">
+          <button
+            type="button"
+            onClick={() => setRightTab('content')}
+            className={`px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              rightTab === 'content'
+                ? 'border-emerald-600 text-emerald-700 bg-white'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <BookOpen className="w-4 h-4" />
+            Course Content
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setRightTab('tutor')}
+            className={`px-4 py-3 text-sm font-semibold rounded-t-xl border-b-2 transition-all flex items-center gap-2 cursor-pointer ${
+              rightTab === 'tutor'
+                ? 'border-emerald-600 text-emerald-700 bg-white'
+                : 'border-transparent text-slate-600 hover:text-slate-900'
+            }`}
+          >
+            <Bot className="w-4 h-4" />
+            AI Tutor
+            <span className="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+              AI
+            </span>
+          </button>
+        </div>
+
+        {rightTab === 'tutor' ? (
+          <div className="flex-1 overflow-hidden">
+            <AiTutorChat
+              courseId={id}
+              courseTitle={data?.title}
+              activeModule={module}
+            />
+          </div>
+        ) : (
+        <div className="flex-1 overflow-y-auto p-8">
           <h2 className="text-2xl font-bold text-slate-900 mb-6">Course Content</h2>
           
           <div className="space-y-3">
@@ -172,22 +219,37 @@ const SinglePurchasedCourse = () => {
                   
                   <AccordionContent className="px-5 py-4 bg-slate-50 border-t border-slate-200">
                     <div className="flex gap-3">
-                      {/* Create Quiz Button */}
-                      {!item.quiz ? (
+                      {module?._id === item._id && isCheckingQuiz ? (
                         <button
-                          onClick={() => createQuizHandler(item)}
-                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-all flex items-center gap-2"
+                          disabled
+                          className="px-4 py-2 bg-slate-200 text-slate-600 text-sm font-semibold rounded-lg flex items-center gap-2"
                         >
-                          <FileQuestion className="w-4 h-4" />
-                          Create Quiz
+                          <Spinner className="w-4 h-4" />
+                          Checking Quiz...
                         </button>
+                      ) : module?._id === item._id && CheckQuiz?.quiz?._id ? (
+                        <div className="flex items-center gap-3 flex-wrap">
+                          <button
+                            onClick={(e) => { e.stopPropagation(); getQuizHandler(CheckQuiz.quiz._id); }}
+                            className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-all flex items-center gap-2 cursor-pointer"
+                          >
+                            <FileQuestion className="w-4 h-4" />
+                            Take Quiz
+                          </button>
+                          {CheckQuiz?.bestScore !== null && CheckQuiz?.bestScore !== undefined && (
+                            <span className="text-xs font-bold bg-emerald-100 text-emerald-800 px-3 py-1.5 rounded-lg">
+                              Best: {CheckQuiz.bestScore}% ({CheckQuiz.attemptCount} {CheckQuiz.attemptCount === 1 ? 'attempt' : 'attempts'})
+                            </span>
+                          )}
+                        </div>
                       ) : (
                         <button
-                          onClick={() => getQuizHandler(item.quiz)}
-                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold rounded-lg transition-all flex items-center gap-2"
+                          disabled={isCreatingQuiz}
+                          onClick={(e) => { e.stopPropagation(); createQuizHandler(item); }}
+                          className="px-4 py-2 bg-emerald-600 hover:bg-emerald-700 disabled:opacity-60 text-white text-sm font-semibold rounded-lg transition-all flex items-center gap-2 cursor-pointer"
                         >
-                          <FileQuestion className="w-4 h-4" />
-                          Take Quiz
+                          {isCreatingQuiz ? <Spinner className="w-4 h-4" /> : <FileQuestion className="w-4 h-4" />}
+                          {isCreatingQuiz ? 'Generating Quiz...' : 'Create Quiz'}
                         </button>
                       )}
                     </div>
@@ -197,6 +259,7 @@ const SinglePurchasedCourse = () => {
             ))}
           </div>
         </div>
+        )}
       </div>
     </div>
   )

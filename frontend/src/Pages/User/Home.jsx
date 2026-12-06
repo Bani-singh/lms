@@ -24,6 +24,10 @@ const Home = () => {
         setSearchInput={setSearchInput}
         handleSubmit={handleSubmit}
         onReset={resetFilter}
+        onTagClick={(tag) => {
+          setSearchInput(tag)
+          setActiveSearch(tag)
+        }}
         hasActiveSearch={!!ActiveSearch}  // ✅ Fixed: ActiveSearch not SearchInput
       />
       <CourseSection ActiveSearch={ActiveSearch} />

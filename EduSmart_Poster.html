@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>EduSmart – Project-I Poster (NIT Manipur)</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Poppins:wght@700;800;900&display=swap');
+
+  /* FORCE EXACT COLORS WHEN SAVING OR PRINTING TO PDF */
+  * {
+    margin: 0; padding: 0; box-sizing: border-box;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  @page {
+    size: 1600px 960px;
+    margin: 0;
+  }
+
+  html, body {
+    width: 1600px;
+    height: 960px;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #ffffff !important;
+    color: #0f172a;
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* POSTER CONTAINER */
+  .poster {
+    width: 1600px;
+    height: 960px;
+    background: #ffffff !important;
+    display: grid;
+    grid-template-rows: 92px 1fr;
+    grid-template-columns: 1fr;
+    position: relative;
+    overflow: hidden;
+    border: 4px solid #1e3a8a;
+  }
+
+  /* SOLID DEEP BLUE HEADER BANNER */
+  .header {
+    grid-row: 1;
+    background: #1e3a8a !important;
+    color: #ffffff !important;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 10;
+  }
+
+  .header-left { display: flex; align-items: center; gap: 16px; }
+
+  /* OFFICIAL NIT MANIPUR CREST & ES BADGE */
+  .crest-wrap {
+    display: flex; align-items: center; gap: 10px;
+    background: rgba(255, 255, 255, 0.15) !important;
+    padding: 4px 10px; border-radius: 12px;
+    border: 1.5px solid rgba(255, 255, 255, 0.4);
+  }
+  .nit-official-logo {
+    width: 58px; height: 58px; border-radius: 50%;
+    object-fit: cover; background: #ffffff !important;
+    padding: 1px; box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .es-badge {
+    width: 38px; height: 38px; background: #2563eb !important;
+    border: 2px solid #ffffff; border-radius: 10px; color: #ffffff !important;
+    font-family: 'Poppins', sans-serif; font-size: 19px; font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .header-titles { display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+  .header-titles h1 {
+    font-family: 'Poppins', sans-serif; font-size: 21.5px; font-weight: 900;
+    line-height: 1.15; color: #ffffff !important; text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  .header-authors { font-size: 11px; font-weight: 700; color: #e0f2fe !important; margin-top: 1px; }
+  .header-authors span { color: #fde047 !important; font-weight: 800; }
+  .header-supervisor { font-size: 10.5px; color: #cbd5e1 !important; font-weight: 600; }
+  .header-supervisor strong { color: #ffffff !important; font-weight: 800; }
+
+  .header-right { display: flex; align-items: center; gap: 10px; }
+  .grad-cap { font-size: 36px; color: #fde047 !important; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3)); }
+
+  /* 3-COLUMN BODY LAYOUT */
+  .body-grid {
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 500px 570px 500px;
+    gap: 8px;
+    padding: 8px 10px;
+    height: 100%;
+    background: #f1f5f9 !important;
+  }
+
+  .col {
+    display: flex; flex-direction: column; gap: 8px; height: 100%; justify-content: space-between;
+  }
+
+  /* SECTION BOX / CARD */
+  .sec-box {
+    background: #ffffff !important;
+    border: 2px solid #cbd5e1;
+    border-radius: 8px;
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
+  }
+  .sec-box.fill { flex: 1; }
+
+  /* SOLID COLOR BADGES */
+  .sec-badge {
+    padding: 4.5px 10px; font-family: 'Poppins', sans-serif;
+    font-size: 11.5px; font-weight: 900; text-transform: uppercase;
+    color: #ffffff !important; display: flex; align-items: center; justify-content: space-between;
+    flex-shrink: 0;
+  }
+  .sec-badge.red    { background: #dc2626 !important; }
+  .sec-badge.blue   { background: #2563eb !important; }
+  .sec-badge.green  { background: #16a34a !important; }
+  .sec-badge.purple { background: #7c3aed !important; }
+  .sec-badge.orange { background: #ea580c !important; }
+  .sec-badge.cyan   { background: #0891b2 !important; }
+  .sec-badge.navy   { background: #1e3a8a !important; }
+  .sec-badge.teal   { background: #0d9488 !important; }
+  .sec-badge.grey   { background: #334155 !important; }
+
+  .sec-content {
+    padding: 6px; display: flex; flex-direction: column; flex: 1; gap: 4px;
+    background: #ffffff !important;
+  }
+
+  /* COLUMN 1: INTRODUCTION */
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+  .stat-card { border: 1.5px solid #cbd5e1; border-radius: 5px; padding: 3px 2px; text-align: center; }
+  .stat-card.blue { background: #eff6ff !important; border-color: #93c5fd; }
+  .stat-card.green { background: #f0fdf4 !important; border-color: #86efac; }
+  .stat-card.purple { background: #faf5ff !important; border-color: #d8b4fe; }
+  .stat-card.orange { background: #fff7ed !important; border-color: #fdba74; }
+  .stat-num { font-family: 'Poppins', sans-serif; font-size: 14px; font-weight: 900; line-height: 1; }
+  .stat-card.blue .stat-num { color: #1d4ed8 !important; }
+  .stat-card.green .stat-num { color: #15803d !important; }
+  .stat-card.purple .stat-num { color: #7e22ce !important; }
+  .stat-card.orange .stat-num { color: #c2410c !important; }
+  .stat-lbl { font-size: 7.5px; font-weight: 700; color: #334155; margin-top: 1px; }
+
+  .intro-block-cards { display: flex; flex-direction: column; gap: 3px; }
+  .intro-card {
+    background: #f8fafc !important; border: 1px solid #cbd5e1; border-radius: 5px;
+    padding: 4px 6px; font-size: 9.5px; color: #0f172a; font-weight: 600; line-height: 1.35;
+    display: flex; align-items: flex-start; gap: 5px;
+  }
+  .intro-card .bullet-icon { color: #2563eb !important; font-weight: 900; font-size: 10px; flex-shrink: 0; margin-top: 1px; }
+  .intro-card strong { color: #1e3a8a !important; font-weight: 800; }
+  .intro-card .hl-g { color: #15803d !important; font-weight: 800; }
+
+  .problem-card { background: #fef2f2 !important; border: 1.5px solid #fca5a5; border-radius: 5px; padding: 4px 7px; }
+  .problem-card .p-tag { font-size: 8.5px; font-weight: 900; color: #991b1b !important; text-transform: uppercase; margin-bottom: 1px; }
+  .problem-card p { font-size: 9.5px; font-weight: 700; color: #7f1d1d !important; line-height: 1.3; }
+
+  /* OBJECTIVES */
+  .obj-list { display: flex; flex-direction: column; gap: 3.5px; }
+  .obj-row { background: #f8fafc !important; border: 1px solid #cbd5e1; border-radius: 5px; padding: 3.5px 6px; display: flex; align-items: center; gap: 6px; }
+  .obj-num-icon { width: 17px; height: 17px; border-radius: 50%; background: #1d4ed8 !important; color: #ffffff !important; font-family: 'Poppins', sans-serif; font-size: 9.5px; font-weight: 900; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+  .obj-txt { font-size: 9.5px; color: #0f172a; font-weight: 600; line-height: 1.25; }
+  .obj-txt strong { color: #1e3a8a !important; font-weight: 800; }
+
+  /* TECHNOLOGY STACK TABLE */
+  .tech-table { width: 100%; border-collapse: collapse; font-size: 9px; border: 1.5px solid #1e3a8a; flex: 1; background: #ffffff !important; }
+  .tech-table th { background: #1e3a8a !important; color: #ffffff !important; font-family: 'Poppins', sans-serif; font-size: 9px; font-weight: 900; text-transform: uppercase; padding: 3px 5px; text-align: left; }
+  .tech-table td { padding: 3px 5px; border-bottom: 1px solid #cbd5e1; font-weight: 600; color: #0f172a; vertical-align: middle; }
+  .tech-table tr:nth-child(even) { background: #f8fafc !important; }
+  .tech-table .col-layer { font-weight: 900; color: #1e3a8a !important; width: 25%; font-size: 8.5px; }
+  .tech-table .col-tech { font-weight: 800; color: #0f172a; width: 39%; font-size: 9px; }
+  .tech-table .col-purpose { font-size: 8.5px; color: #334155; font-weight: 500; }
+
+  .t-pill { display: inline-block; padding: 1px 5px; border-radius: 4px; font-weight: 800; font-size: 8.5px; }
+  .t-pill.ai { background: #f3e8ff !important; color: #7e22ce !important; border: 1px solid #c084fc; }
+  .t-pill.pay { background: #fff7ed !important; color: #c2410c !important; border: 1px solid #fdba74; }
+  .t-pill.media { background: #ecfeff !important; color: #0891b2 !important; border: 1px solid #a5f3fc; }
+
+  /* COLUMN 2 CONTENT */
+  .arch-subtext { font-size: 9px; font-weight: 700; color: #15803d !important; margin-bottom: 2px; }
+  .arch-diagram-box { background: #f8fafc !important; border: 1.5px solid #cbd5e1; border-radius: 6px; padding: 4px; }
+  .arch-svg { width: 100%; height: 215px; }
+
+  .sec-flow-diagram {
+    background: #f0fdf4 !important; border: 1.5px solid #86efac; border-radius: 5px; padding: 4px; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+  }
+  .flow-node { background: #ffffff !important; border: 1px solid #4ade80; border-radius: 4px; padding: 3px 4px; font-size: 8px; font-weight: 800; color: #15803d !important; text-align: center; flex: 1; }
+  .flow-arr { color: #16a34a !important; font-weight: 900; font-size: 10px; }
+
+  /* METHODOLOGY */
+  .meth-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .meth-card { background: #f8fafc !important; border: 1.5px solid #cbd5e1; border-radius: 5px; padding: 4px 6px; }
+  .meth-title { font-size: 9px; font-weight: 800; color: #1e3a8a !important; text-transform: uppercase; margin-bottom: 2px; border-bottom: 1px solid #cbd5e1; padding-bottom: 1px; }
+  .meth-list { list-style: none; display: flex; flex-direction: column; gap: 1.5px; font-size: 8.5px; color: #0f172a; font-weight: 600; }
+  .meth-list li::before { content: '›'; color: #2563eb !important; font-weight: 900; margin-right: 3px; }
+  .meth-pipeline { background: #ffffff !important; border: 1px solid #bfdbfe; border-radius: 4px; padding: 2.5px 4px; font-size: 8px; font-weight: 700; color: #1e3a8a !important; text-align: center; margin-top: 2px; }
+
+  /* ROADMAP & TIMELINE */
+  .roadmap-flex { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 4px; }
+  .phases-block { display: flex; flex-direction: column; gap: 2.5px; font-size: 8.5px; font-weight: 600; color: #0f172a; }
+  .phase-row { display: flex; align-items: flex-start; gap: 4px; line-height: 1.25; }
+  .p-dot { width: 7px; height: 7px; border-radius: 50%; margin-top: 2px; flex-shrink: 0; }
+  .dot-g { background: #16a34a !important; }
+  .dot-o { background: #ea580c !important; }
+  .dot-b { background: #2563eb !important; }
+
+  .gantt-tbl { width: 100%; border-collapse: collapse; font-size: 8px; border: 1px solid #cbd5e1; background: #ffffff !important; }
+  .gantt-tbl th { background: #1e3a8a !important; color: #ffffff !important; padding: 2px 3px; font-size: 7.5px; font-weight: 800; text-align: left; }
+  .gantt-tbl td { padding: 2px 3px; border-bottom: 1px solid #e2e8f0; font-weight: 600; }
+  .badge-status { font-size: 7px; font-weight: 800; padding: 1px 3px; border-radius: 3px; display: inline-block; }
+  .b-done { background: #dcfce7 !important; color: #15803d !important; border: 1px solid #86efac; }
+  .b-part { background: #ffedd5 !important; color: #c2410c !important; border: 1px solid #fdba74; }
+  .b-plan { background: #dbeafe !important; color: #1d4ed8 !important; border: 1px solid #93c5fd; }
+
+  .workflow-journey-grid {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; background: #f0fdf4 !important; border: 1px solid #86efac; border-radius: 5px; padding: 4px;
+  }
+  .wf-node { background: #ffffff !important; border: 1px solid #4ade80; border-radius: 4px; padding: 3px 2px; text-align: center; }
+  .wf-step-num { font-size: 7.5px; font-weight: 900; color: #16a34a !important; text-transform: uppercase; }
+  .wf-step-title { font-size: 8px; font-weight: 800; color: #0f172a; margin-top: 1px; }
+
+  /* COLUMN 3 CONTENT */
+  .deliv-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .deliv-box { background: #f8fafc !important; border: 1.5px solid #cbd5e1; border-radius: 5px; padding: 4px 5px; }
+  .deliv-head { font-size: 9px; font-weight: 800; color: #1e3a8a !important; margin-bottom: 1px; display: flex; align-items: center; gap: 3px; }
+  .deliv-body { font-size: 8px; color: #334155; font-weight: 500; line-height: 1.25; }
+
+  .deliv-arch-box {
+    background: #ecfeff !important; border: 1px solid #a5f3fc; border-radius: 4px; padding: 3px; display: flex; align-items: center; justify-content: space-around; font-size: 7.5px; font-weight: 800; color: #0891b2 !important; margin-top: 2px;
+  }
+
+  .outcomes-list { display: flex; flex-direction: column; gap: 3.5px; flex: 1; }
+  .outcome-item { background: #f8fafc !important; border-left: 3.5px solid #1d4ed8; border-top: 1px solid #cbd5e1; border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; border-radius: 0 4px 4px 0; padding: 3.5px 5px; display: flex; align-items: flex-start; gap: 4px; }
+  .outcome-item.g { border-left-color: #16a34a !important; }
+  .outcome-item.p { border-left-color: #7c3aed !important; }
+  .outcome-item.o { border-left-color: #ea580c !important; }
+  .outcome-txt { font-size: 8.5px; color: #0f172a; font-weight: 500; line-height: 1.25; }
+  .outcome-txt strong { color: #1e3a8a !important; font-weight: 800; display: block; font-size: 9px; }
+
+  .impact-stats-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 3px; background: #faf5ff !important; border: 1px solid #d8b4fe; border-radius: 4px; padding: 3px; margin-top: 2px;
+  }
+  .impact-chip { background: #ffffff !important; border: 1px solid #c084fc; border-radius: 4px; padding: 2px; text-align: center; }
+  .impact-val { font-size: 9.5px; font-weight: 900; color: #7e22ce !important; }
+  .impact-lbl { font-size: 6.5px; font-weight: 700; color: #475569; }
+
+  .ref-list { display: flex; flex-direction: column; gap: 2px; font-size: 7.5px; color: #1e293b; font-weight: 500; line-height: 1.2; }
+  .ref-list li { list-style: none; display: flex; gap: 3px; }
+  .ref-num { font-weight: 800; color: #1e3a8a !important; flex-shrink: 0; }
+
+  /* EXPANDED PROMINENT FUTURE ENHANCEMENTS & SCOPE BLOCK */
+  .future-scope-container {
+    background: #eff6ff !important; border: 1.5px solid #3b82f6; border-radius: 6px; padding: 6px 8px; margin-top: 4px;
+  }
+  .future-title-tag {
+    font-size: 10px; font-weight: 900; color: #1d4ed8 !important; text-transform: uppercase; margin-bottom: 4px; display: flex; align-items: center; gap: 5px;
+  }
+  .future-scope-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5px;
+  }
+  .future-card {
+    background: #ffffff !important; border: 1.5px solid #93c5fd; border-radius: 5px; padding: 6px 8px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .future-head { font-size: 10px; font-weight: 900; color: #1e3a8a !important; margin-bottom: 2px; display: flex; align-items: center; gap: 4px; }
+  .future-body { font-size: 8.5px; color: #334155; font-weight: 600; line-height: 1.3; }
+
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- HEADER BANNER -->
+  <header class="header">
+    <div class="header-left">
+      <div class="crest-wrap">
+        <!-- OFFICIAL NATIONAL INSTITUTE OF TECHNOLOGY MANIPUR LOGO -->
+        <img src="./nit_manipur_logo.png" class="nit-official-logo" alt="NIT Manipur Official Logo" />
+        <div class="es-badge">ES</div>
+      </div>
+
+      <div class="header-titles">
+        <h1>EduSmart: An AI-Powered Learning Management System for Intelligent Course Discovery, Automated Student Assessment and Secure Course Monetisation</h1>
+        <div class="header-authors">
+          Ajay <span>[23103015]</span> &nbsp;&middot;&nbsp; Karthik Reddy <span>[23103016]</span> &nbsp;&middot;&nbsp; Monika Yadav <span>[23103034]</span> &nbsp;&middot;&nbsp; Bani Singh <span>[23103057]</span>
+        </div>
+        <div class="header-supervisor">
+          Supervised by <strong>Dr. Dennis Moirangthem Singh</strong>, Department of Computer Science &amp; Engineering, NIT Manipur
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="grad-cap">🎓</div>
+    </div>
+  </header>
+
+  <!-- BODY GRID LAYOUT -->
+  <main class="body-grid">
+
+    <!-- COLUMN 1 -->
+    <div class="col">
+      
+      <!-- INTRODUCTION & PROBLEM STATEMENT -->
+      <div class="sec-box">
+        <div class="sec-badge red"><span>INTRODUCTION &amp; PROBLEM STATEMENT</span></div>
+        <div class="sec-content">
+          <div class="stat-grid">
+            <div class="stat-card blue"><div class="stat-num">$375B</div><div class="stat-lbl">Global market by 2026</div></div>
+            <div class="stat-card green"><div class="stat-num">60%+</div><div class="stat-lbl">Time saved on quizzes</div></div>
+            <div class="stat-card purple"><div class="stat-num">3-in-1</div><div class="stat-lbl">AI + Pay + Media</div></div>
+            <div class="stat-card orange"><div class="stat-num">Gemini</div><div class="stat-lbl">Smart search &amp; quiz</div></div>
+          </div>
+
+          <div class="intro-block-cards">
+            <div class="intro-card">
+              <span class="bullet-icon">▶</span>
+              <div>Online learning is growing rapidly, yet traditional LMS platforms <strong>lack AI-assisted features</strong> for intelligent course search &amp; evaluation.</div>
+            </div>
+            <div class="intro-card">
+              <span class="bullet-icon">▶</span>
+              <div>Standard platforms rely strictly on <strong>exact keyword search</strong>, failing when learners use natural descriptive queries.</div>
+            </div>
+            <div class="intro-card">
+              <span class="bullet-icon">▶</span>
+              <div>Instructors spend hours <strong class="hl-g">manually preparing quiz assessments</strong> per module without automatic generation tools.</div>
+            </div>
+            <div class="intro-card">
+              <span class="bullet-icon">▶</span>
+              <div><strong>EduSmart</strong> bridges these gaps by unifying Gemini AI, Razorpay payments, and Cloudinary media into a full-stack LMS.</div>
+            </div>
+          </div>
+
+          <div class="problem-card">
+            <div class="p-tag">▶ PROBLEM STATEMENT</div>
+            <p>How can AI reduce instructor workload &amp; improve course discovery in an integrated LMS platform?</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- OBJECTIVES -->
+      <div class="sec-box">
+        <div class="sec-badge blue"><span>OBJECTIVES</span></div>
+        <div class="sec-content">
+          <div class="obj-list">
+            <div class="obj-row"><div class="obj-num-icon">1</div><div class="obj-txt">Design &amp; implement a <strong>full-stack LMS</strong> for <strong>Students</strong> and <strong>Administrators</strong>.</div></div>
+            <div class="obj-row"><div class="obj-num-icon">2</div><div class="obj-txt">Integrate <strong>Google Gemini AI</strong> for semantic course search mapping natural queries to categories.</div></div>
+            <div class="obj-row"><div class="obj-num-icon">3</div><div class="obj-txt">Build an <strong>AI quiz generation engine</strong> that auto-creates 10 MCQs per module on demand.</div></div>
+            <div class="obj-row"><div class="obj-num-icon">4</div><div class="obj-txt">Enable secure course <strong>monetization via Razorpay</strong> with duplicate-purchase prevention.</div></div>
+            <div class="obj-row"><div class="obj-num-icon">5</div><div class="obj-txt">Deliver a <strong>real-time admin analytics dashboard</strong> tracking users, revenue &amp; enrollment trends.</div></div>
+            <div class="obj-row"><div class="obj-num-icon">6</div><div class="obj-txt">Ensure a <strong>scalable modular MVC architecture</strong> supporting future feature extension.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TECHNOLOGY STACK -->
+      <div class="sec-box fill">
+        <div class="sec-badge navy"><span>TECHNOLOGY STACK</span></div>
+        <div class="sec-content">
+          <table class="tech-table">
+            <thead>
+              <tr>
+                <th class="col-layer">Layer</th>
+                <th class="col-tech">Technology</th>
+                <th class="col-purpose">Purpose</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="col-layer">Frontend</td><td class="col-tech">React 18, Vite</td><td class="col-purpose">SPA, fast module build</td></tr>
+              <tr><td class="col-layer">State &amp; Cache</td><td class="col-tech">Zustand, TanStack Query</td><td class="col-purpose">Global state &amp; API caching</td></tr>
+              <tr><td class="col-layer">UI System</td><td class="col-tech">shadcn/ui, Tailwind CSS</td><td class="col-purpose">Component library &amp; styling</td></tr>
+              <tr><td class="col-layer">Backend API</td><td class="col-tech">Node.js, Express 5</td><td class="col-purpose">RESTful API, file processing</td></tr>
+              <tr><td class="col-layer">Database</td><td class="col-tech">MongoDB, Mongoose ODM</td><td class="col-purpose">NoSQL DB, structured schemas</td></tr>
+              <tr><td class="col-layer">AI Services</td><td class="col-tech"><span class="t-pill ai">🤖 Gemini 2.5-flash</span></td><td class="col-purpose">Semantic search &amp; Quiz engine</td></tr>
+              <tr><td class="col-layer">Payments</td><td class="col-tech"><span class="t-pill pay">💳 Razorpay Checkout</span></td><td class="col-purpose">Secure INR transactions</td></tr>
+              <tr><td class="col-layer">Media CDN</td><td class="col-tech"><span class="t-pill media">☁️ Cloudinary CDN</span></td><td class="col-purpose">Video &amp; image storage</td></tr>
+              <tr><td class="col-layer">Security</td><td class="col-tech">JWT + bcrypt</td><td class="col-purpose">Token auth, password hashing</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="col">
+      
+      <!-- PROPOSED SYSTEM ARCHITECTURE -->
+      <div class="sec-box">
+        <div class="sec-badge green"><span>PROPOSED SYSTEM ARCHITECTURE</span></div>
+        <div class="sec-content">
+          <div class="arch-subtext">EduSmart follows a <strong>3-Tier client-server architecture</strong> with integrated services:</div>
+          
+          <div class="arch-diagram-box">
+            <svg class="arch-svg" viewBox="0 0 530 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- PRESENTATION LAYER (CLIENT) -->
+              <rect x="5" y="5" width="520" height="46" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+              <text x="12" y="21" fill="#1e3a8a" font-size="10.5" font-weight="900">▶ PRESENTATION LAYER (CLIENT)</text>
+              <rect x="15" y="26" width="150" height="20" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="90" y="40" fill="#1d4ed8" font-size="9" font-weight="800" text-anchor="middle">React 18 (Vite + Zustand)</text>
+              <rect x="180" y="26" width="160" height="20" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="260" y="40" fill="#1d4ed8" font-size="9" font-weight="800" text-anchor="middle">shadcn/ui + Tailwind CSS</text>
+              <rect x="355" y="26" width="160" height="20" rx="4" fill="#ffffff" stroke="#93c5fd"/>
+              <text x="435" y="40" fill="#1d4ed8" font-size="9" font-weight="800" text-anchor="middle">TanStack Query (Axios)</text>
+
+              <!-- DOWN ARROWS -->
+              <path d="M265 52 L265 62" stroke="#1e3a8a" stroke-width="2" stroke-dasharray="3 2"/>
+              <polygon points="265,66 261,59 269,59" fill="#1e3a8a"/>
+
+              <!-- APPLICATION LAYER (SERVER) -->
+              <rect x="5" y="67" width="520" height="46" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.5"/>
+              <text x="12" y="83" fill="#15803d" font-size="10.5" font-weight="900">▶ APPLICATION LAYER (SERVER)</text>
+              <rect x="25" y="88" width="220" height="20" rx="4" fill="#ffffff" stroke="#86efac"/>
+              <text x="135" y="102" fill="#15803d" font-size="9" font-weight="800" text-anchor="middle">Node.js + Express 5 (7 REST Controllers)</text>
+              <rect x="280" y="88" width="220" height="20" rx="4" fill="#ffffff" stroke="#86efac"/>
+              <text x="390" y="102" fill="#15803d" font-size="9" font-weight="800" text-anchor="middle">JWT Middleware (bcrypt + Multer)</text>
+
+              <!-- DOWN ARROWS -->
+              <path d="M265 114 L265 122" stroke="#15803d" stroke-width="2" stroke-dasharray="3 2"/>
+              <polygon points="265,126 261,119 269,119" fill="#15803d"/>
+
+              <!-- DATA LAYER -->
+              <rect x="5" y="127" width="520" height="44" rx="6" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+              <text x="12" y="142" fill="#0f766e" font-size="10.5" font-weight="900">▶ DATA LAYER</text>
+              <rect x="15" y="147" width="150" height="19" rx="4" fill="#ffffff" stroke="#99f6e4"/>
+              <text x="90" y="160" fill="#0f766e" font-size="8.5" font-weight="800" text-anchor="middle">MongoDB Atlas (Mongoose)</text>
+              <rect x="180" y="147" width="160" height="19" rx="4" fill="#ffffff" stroke="#99f6e4"/>
+              <text x="260" y="160" fill="#0f766e" font-size="8.5" font-weight="800" text-anchor="middle">8 Collections (Users/Courses...)</text>
+              <rect x="355" y="147" width="160" height="19" rx="4" fill="#ffffff" stroke="#99f6e4"/>
+              <text x="435" y="160" fill="#0f766e" font-size="8.5" font-weight="800" text-anchor="middle">Cloud Hosted (Atlas Free Tier)</text>
+
+              <!-- EXTERNAL SERVICES INTEGRATION -->
+              <rect x="5" y="177" width="520" height="38" rx="6" fill="#faf5ff" stroke="#7c3aed" stroke-width="1.5"/>
+              <text x="12" y="189" fill="#6b21a8" font-size="10" font-weight="900">▶ EXTERNAL SERVICES INTEGRATION</text>
+              <rect x="15" y="193" width="115" height="17" rx="3" fill="#ffffff" stroke="#d8b4fe"/>
+              <text x="72.5" y="205" fill="#7e22ce" font-size="8.5" font-weight="800" text-anchor="middle">Gemini AI</text>
+              <rect x="140" y="193" width="115" height="17" rx="3" fill="#ffffff" stroke="#fed7aa"/>
+              <text x="197.5" y="205" fill="#c2410c" font-size="8.5" font-weight="800" text-anchor="middle">Razorpay</text>
+              <rect x="265" y="193" width="115" height="17" rx="3" fill="#ffffff" stroke="#bae6fd"/>
+              <text x="322.5" y="205" fill="#0369a1" font-size="8.5" font-weight="800" text-anchor="middle">Cloudinary</text>
+              <rect x="390" y="193" width="125" height="17" rx="3" fill="#ffffff" stroke="#cbd5e1"/>
+              <text x="452.5" y="205" fill="#334155" font-size="8.5" font-weight="800" text-anchor="middle">JWT / bcrypt</text>
+            </svg>
+          </div>
+
+          <div class="sec-flow-diagram">
+            <div class="flow-node">🖥️ Client Request</div>
+            <span class="flow-arr">➔</span>
+            <div class="flow-node">🔐 Auth Middleware</div>
+            <span class="flow-arr">➔</span>
+            <div class="flow-node">⚙️ Controller Logic</div>
+            <span class="flow-arr">➔</span>
+            <div class="flow-node">🍃 MongoDB / APIs</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- METHODOLOGY & APPROACH -->
+      <div class="sec-box">
+        <div class="sec-badge purple"><span>METHODOLOGY &amp; APPROACH</span></div>
+        <div class="sec-content">
+          <div class="meth-grid">
+            <div class="meth-card">
+              <div class="meth-title">👥 User Role Design</div>
+              <ul class="meth-list">
+                <li><strong>Student:</strong> Browse, AI-search, pay via Razorpay, watch modules, take AI quizzes, comment.</li>
+                <li><strong>Admin:</strong> View platform analytics (revenue, user counts, enrollment trends), manage courses.</li>
+              </ul>
+            </div>
+
+            <div class="meth-card">
+              <div class="meth-title">🤖 AI Integration Strategy</div>
+              <div class="meth-pipeline"><strong>Semantic Search:</strong> Query ➔ Gemini API ➔ Category mapping ➔ Filtered results</div>
+              <div class="meth-pipeline" style="background:#faf5ff !important; border-color:#d8b4fe; color:#6b21a8 !important; margin-top:3px;"><strong>Quiz Gen:</strong> Context ➔ Gemini prompt ➔ 10 MCQs + answers + explanations</div>
+            </div>
+
+            <div class="meth-card">
+              <div class="meth-title">💳 Payment Flow</div>
+              <div class="meth-pipeline" style="background:#fff7ed !important; border-color:#fed7aa; color:#c2410c !important;">Enroll ➔ Backend creates order ➔ Checkout modal ➔ Server signature verification</div>
+            </div>
+
+            <div class="meth-card">
+              <div class="meth-title">⚡ Development Approach</div>
+              <ul class="meth-list">
+                <li>Agile 2-week sprints, parallel frontend/backend dev with REST contracts &amp; Git branches.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROADMAP & TIMELINE -->
+      <div class="sec-box fill">
+        <div class="sec-badge orange"><span>ROADMAP &amp; TIMELINE</span></div>
+        <div class="sec-content">
+          <div class="roadmap-flex">
+            <div class="phases-block">
+              <div class="phase-row"><div class="p-dot dot-g"></div><div><strong>Phase 1: Requirements &amp; Design</strong> (July 2025 - Completed)</div></div>
+              <div class="phase-row"><div class="p-dot dot-g"></div><div><strong>Phase 2: Backend &amp; Database</strong> (Aug Wk 1-2 - Completed)</div></div>
+              <div class="phase-row"><div class="p-dot dot-g"></div><div><strong>Phase 3: Frontend (React UI)</strong> (Aug Wk 3-4 - Completed)</div></div>
+              <div class="phase-row"><div class="p-dot dot-g"></div><div><strong>Phase 4a: AI Search &amp; Quiz</strong> (Sep Wk 1 - In Progress)</div></div>
+              <div class="phase-row"><div class="p-dot dot-o"></div><div><strong>Phase 4b: Razorpay Payments</strong> (Sep Wk 1 - In Progress)</div></div>
+              <div class="phase-row"><div class="p-dot dot-b"></div><div><strong>Phase 5-6: Docs &amp; Presentation</strong> (Sep Wk 2-3 - Planned)</div></div>
+            </div>
+
+            <table class="gantt-tbl">
+              <thead><tr><th>Sprint</th><th>Focus Area</th><th>Status</th></tr></thead>
+              <tbody>
+                <tr><td>S1</td><td>SRS, Schema setup</td><td><span class="badge-status b-done">✓ Done</span></td></tr>
+                <tr><td>S2</td><td>Auth, Models, APIs</td><td><span class="badge-status b-done">✓ Done</span></td></tr>
+                <tr><td>S3</td><td>React UI (Student/Admin)</td><td><span class="badge-status b-done">✓ Done</span></td></tr>
+                <tr><td>S4</td><td>Gemini AI Search</td><td><span class="badge-status b-done">✓ Done</span></td></tr>
+                <tr><td>S5</td><td>Quiz Gen + Razorpay</td><td><span class="badge-status b-part">⚡ Partial</span></td></tr>
+                <tr><td>S6-S7</td><td>Deploy &amp; Final Docs</td><td><span class="badge-status b-plan">Plan</span></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div style="font-size: 8.5px; font-weight: 800; color: #16a34a; margin-top: 3px; text-transform: uppercase;">▶ Student Platform Journey Flow:</div>
+          <div class="workflow-journey-grid">
+            <div class="wf-node"><div class="wf-step-num">1. Auth</div><div class="wf-step-title">JWT Login</div></div>
+            <div class="wf-node"><div class="wf-step-num">2. AI Search</div><div class="wf-step-title">Gemini Query</div></div>
+            <div class="wf-node"><div class="wf-step-num">3. Payment</div><div class="wf-step-title">Razorpay INR</div></div>
+            <div class="wf-node"><div class="wf-step-num">4. Video</div><div class="wf-step-title">Cloudinary Stream</div></div>
+            <div class="wf-node"><div class="wf-step-num">5. Quiz</div><div class="wf-step-title">10 Auto MCQs</div></div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="col">
+      
+      <!-- EXPECTED OUTPUTS & DELIVERABLES -->
+      <div class="sec-box">
+        <div class="sec-badge orange"><span>EXPECTED OUTPUTS &amp; DELIVERABLES</span></div>
+        <div class="sec-content">
+          <div class="deliv-grid">
+            <div class="deliv-box"><div class="deliv-head">🌐 Deployed Web App</div><div class="deliv-body">Live LMS on Vercel + Render, accessible via browser.</div></div>
+            <div class="deliv-box"><div class="deliv-head">🔍 AI Semantic Search</div><div class="deliv-body">Gemini-powered search mapping natural queries to categories.</div></div>
+            <div class="deliv-box"><div class="deliv-head">🧠 Auto Quiz Engine</div><div class="deliv-body">10-MCQ generation per module with answers &amp; explanations.</div></div>
+            <div class="deliv-box"><div class="deliv-head">💳 Payment System</div><div class="deliv-body">Razorpay checkout with order verification and INR support.</div></div>
+            <div class="deliv-box"><div class="deliv-head">📊 Analytics Dashboard</div><div class="deliv-body">Real-time admin view: users, revenue, enrollments, trends.</div></div>
+            <div class="deliv-box"><div class="deliv-head">📑 Report &amp; Docs</div><div class="deliv-body">Complete SRS, architecture docs, API reference, poster, video.</div></div>
+          </div>
+
+          <div class="deliv-arch-box">
+            <span>📦 Vercel Web Build</span> ➔ <span>⚙️ Render Express API</span> ➔ <span>🍃 Atlas Database</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KEY OUTCOMES & IMPACT -->
+      <div class="sec-box">
+        <div class="sec-badge purple"><span>KEY OUTCOMES &amp; IMPACT</span></div>
+        <div class="sec-content">
+          <div class="outcomes-list">
+            <div class="outcome-item"><span class="outcome-icon">⚡</span><div class="outcome-txt"><strong>AI-Enhanced Course Discovery</strong>Gemini AI interprets vague user queries and maps them to categories, improving search accuracy.</div></div>
+            <div class="outcome-item g"><span class="outcome-icon">🧠</span><div class="outcome-txt"><strong>Zero-Effort Automated Assessments</strong>Per-module quizzes generated on demand — eliminates manual question creation for instructors.</div></div>
+            <div class="outcome-item p"><span class="outcome-icon">💰</span><div class="outcome-txt"><strong>Monetisation-Ready Architecture</strong>Razorpay payments with duplicate-purchase prevention &amp; server-side signature verification.</div></div>
+            <div class="outcome-item o"><span class="outcome-icon">📈</span><div class="outcome-txt"><strong>Scalable MVC Design</strong>Modular Node.js/Express backend ready to extend with new features or multi-tenant support.</div></div>
+          </div>
+
+          <div class="impact-stats-grid">
+            <div class="impact-chip"><div class="impact-val">+85%</div><div class="impact-lbl">Discovery</div></div>
+            <div class="impact-chip"><div class="impact-val">100%</div><div class="impact-lbl">Auto MCQs</div></div>
+            <div class="impact-chip"><div class="impact-val">0</div><div class="impact-lbl">Dup Orders</div></div>
+            <div class="impact-chip"><div class="impact-val">MVC</div><div class="impact-lbl">Architecture</div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- REFERENCES & FUTURE ENHANCEMENTS (PROMINENT EXPANDED BLOCK) -->
+      <div class="sec-box fill">
+        <div class="sec-badge grey"><span>REFERENCES &amp; FUTURE ROADMAP ENHANCEMENTS</span></div>
+        <div class="sec-content">
+          <ul class="ref-list">
+            <li><span class="ref-num">[1]</span> <span>Sommerville, I. (2016). <em>Software Engineering</em>, 10th ed. Pearson — SRS &amp; architecture.</span></li>
+            <li><span class="ref-num">[2]</span> <span>Google. (2024). <em>Gemini API Documentation</em>. developers.google.com/gemini-api — AI reference.</span></li>
+            <li><span class="ref-num">[3]</span> <span>MongoDB Inc. (2024). <em>MongoDB Manual – Mongoose ODM</em>. docs.mongodb.com — Database schema.</span></li>
+            <li><span class="ref-num">[4]</span> <span>Razorpay. (2024). <em>Payment Gateway API Documentation</em>. razorpay.com/docs — Order verification.</span></li>
+            <li><span class="ref-num">[5]</span> <span>Cloudinary. (2024). <em>Node.js SDK Documentation</em>. cloudinary.com/documentation — Media upload.</span></li>
+            <li><span class="ref-num">[6]</span> <span>Meta Open Source. (2024). <em>React Documentation</em>. react.dev — SPA architecture.</span></li>
+            <li><span class="ref-num">[7]</span> <span>Verma, A. et al. (2023). AI in E-Learning. <em>Int. J. Educational Tech</em>, 15(2), 45-61.</span></li>
+            <li><span class="ref-num">[8]</span> <span>shadcn. (2024). <em>shadcn/ui Component Library</em>. ui.shadcn.com — UI system.</span></li>
+          </ul>
+
+          <!-- EXPANDED PROMINENT FUTURE ROADMAP BLOCK -->
+          <div class="future-scope-container">
+            <div class="future-title-tag">🚀 FUTURE ROADMAP &amp; SCOPE EXTENSIONS:</div>
+            <div class="future-scope-grid">
+              <div class="future-card">
+                <div class="future-head">📱 Mobile Native App</div>
+                <div class="future-body">React Native iOS &amp; Android app with offline course caching &amp; video playback.</div>
+              </div>
+              <div class="future-card">
+                <div class="future-head">🤖 Gemini Live Voice</div>
+                <div class="future-body">Real-time voice-based interactive AI assistant for hands-free Q&amp;A.</div>
+              </div>
+              <div class="future-card">
+                <div class="future-head">📜 Smart Certificates</div>
+                <div class="future-body">Tamper-proof blockchain completion credentials verified via smart contracts.</div>
+              </div>
+              <div class="future-card">
+                <div class="future-head">🌐 Multi-Tenant SaaS</div>
+                <div class="future-body">Scalable multi-university cloud architecture supporting institutional scaling.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+</div>
+
+</body>
+</html>

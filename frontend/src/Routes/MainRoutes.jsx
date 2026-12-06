@@ -14,6 +14,7 @@ import CreateModule from '@/Pages/Admin/CreateModule'
 import Quiz from '@/Pages/User/Quiz'
 import Cancel from '@/Pages/Admin/Cancel'
 import PaymenSuccess from '@/Pages/Admin/PaymenSuccess'
+import Profile from '@/Pages/User/Profile'
 
 const MainRoutes = () => {
   return (
@@ -54,6 +55,11 @@ const MainRoutes = () => {
             <Quiz/>
         </ProtectedRoutes>
     }/>
+    <Route path='/profile' element={
+        <ProtectedRoutes>
+            <Profile/>
+        </ProtectedRoutes>
+    }/>
 
     <Route path='/dashboard' element={
         <ProtectedRoutes>
@@ -82,6 +88,7 @@ const MainRoutes = () => {
     </Route>
     <Route path='/login' element={<Login/>}/>
     <Route path='/register' element={<Register/>}/>
+    <Route path='*' element={<Cancel/>}/>
    </Routes>
   )
 }

@@ -11,7 +11,7 @@ export const Register = async(req ,res)=>{
         const {fullName, email, password} = req.body;
 
         if(!fullName || !email || !password){
-            return res.status(401).json({
+            return res.status(400).json({
                 message:"Please provide all the details", 
                 success:false
             })
@@ -19,13 +19,11 @@ export const Register = async(req ,res)=>{
 
         const user = await User.findOne({email})
         if(user){
-            return res.status(401).json({
+            return res.status(409).json({
                 message:"User already exist"
             })
         }
 
-        // virendra
-        // hash password :- asflkhagf@#$%@#^%aFGA35,
         const hashedPassword = await bcrypt.hash(password, 10)
 
         const newUser = await User.create({
@@ -34,22 +32,28 @@ export const Register = async(req ,res)=>{
             password:hashedPassword
         })
 
-        const token = await jwt.sign({userId:newUser._id},ENV.JWT_SECRET )
+        const token = jwt.sign({userId:newUser._id}, ENV.JWT_SECRET, {expiresIn:'1d'})
+
+        const cookieOptions = {
+            maxAge: 1*24*60*60*1000,
+            httpOnly: true,
+            secure: false,
+            sameSite: 'lax'
+        }
 
         if(newUser.email === ENV.ADMIN){
-            return res.status(201).cookie("token", token, {maxAge:1*24*60*60*1000, httpOnly:true, secure:true, sameSite:"none"}).json({
+            return res.status(201).cookie("token", token, cookieOptions).json({
                 message:`welcome back admin ${newUser.fullName}`,
-                
             })
         }
 
-        return res.status(201).cookie("token", token, {maxAge:1*24*60*60*1000, httpOnly:true, secure:true, sameSite:"none"}).json({
-                message:`welcome back  ${newUser.fullName}`
-            })
-
+        return res.status(201).cookie("token", token, cookieOptions).json({
+            message:`welcome back ${newUser.fullName}`
+        })
 
     } catch (error) {
         console.log(`error from register backend, ${error}`)
+        return res.status(500).json({ message: "Internal server error", success: false })
     }
 }
 
@@ -59,8 +63,8 @@ export const Login = async(req,res)=>{
         const {email, password} = req.body;
 
         if(!email || !password){
-            return res.status(401).json({
-                messsage:"Please provide all the details"
+            return res.status(400).json({
+                message:"Please provide all the details"
             })
         }
 
@@ -68,7 +72,7 @@ export const Login = async(req,res)=>{
 
         if(!user){
             return res.status(401).json({
-                message:"Erorr in email or password"
+                message:"Error in email or password"
             })
         }
 
@@ -76,39 +80,37 @@ export const Login = async(req,res)=>{
 
         if(!isPasswordCorrect){
              return res.status(401).json({
-                message:"Erorr in email or password"
+                message:"Error in email or password"
             })
         }
 
         if(user.email == ENV.ADMIN){
-            user.admin = true,
+            user.admin = true
             await user.save()
         }
 
-        const token = await jwt.sign({userId:user._id},ENV.JWT_SECRET )
+        const token = jwt.sign({userId:user._id}, ENV.JWT_SECRET, {expiresIn:'1d'})
 
-        res.cookie("token",token,{
-            maxAge:1*24*60*60*1000,
-            httpOnly:true,
-            secure:true,
-            sameSite:"none"
+        res.cookie("token", token, {
+            maxAge: 1*24*60*60*1000,
+            httpOnly: true,
+            secure: false,
+            sameSite: 'lax'
         })
 
         if(user.admin){
-            return res.status(201).json({
+            return res.status(200).json({
                 message:"Welcome back admin"
             })
         }
 
-
-        return res.status(201).json({
+        return res.status(200).json({
             message:`Welcome ${user.fullName}`
         })
 
-
-        
     } catch (error) {
         console.log(`error from Login backend, ${error}`)
+        return res.status(500).json({ message: "Internal server error", success: false })
     }
 }
 
@@ -117,29 +119,31 @@ export const getUser = async(req,res)=>{
     try {
         const userId = req.user._id
 
-        const user = await User.findById(userId)
+        const user = await User.findById(userId).select('-password')
 
         if(!user){
-            return res.status(401).json({
+            return res.status(404).json({
                 message:"User not found"
             })
         }
 
-
-        return res.status(201).json(user)
+        return res.status(200).json(user)
     } catch (error) {
         console.log(`error from get User, ${error}`)
+        return res.status(500).json({ message: error?.message || "Internal server error" })
     }
 }
 
 
 export const logout=async(req,res)=>{
     try {
-        return res.cookie("token","").status(201).json({
+        res.clearCookie("token", { httpOnly: true, sameSite: 'lax' })
+        return res.status(200).json({
             message:"User logged out"
         })
     } catch (error) {
         console.log(error)
+        return res.status(500).json({ message: error?.message || "Internal server error" })
     }
 }
 

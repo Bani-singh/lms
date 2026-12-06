@@ -28,6 +28,7 @@ const DashboardSideBar = () => {
           <NavLink
             key={index}
             to={item.to}
+            end={item.to === '/dashboard' || item.to === '/'}
             className={({ isActive }) => 
               `group flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-200 cursor-pointer
               ${isActive 

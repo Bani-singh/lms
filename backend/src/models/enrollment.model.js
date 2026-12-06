@@ -10,7 +10,7 @@ const enrollmentSchema = new mongoose.Schema({
         ref:"Course"
     },
 
-    stripeSessionId:{
+    razorpayOrderId:{
         type:String,
         required:true
     }

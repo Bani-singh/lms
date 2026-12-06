@@ -1,16 +1,20 @@
-import { useGetQuiz } from '@/hooks/quiz.hook'
+import { useGetQuiz, useGetQuizAttempts, useSubmitQuiz } from '@/hooks/quiz.hook'
 import React, { useState } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, CheckCircle, XCircle, Trophy, RotateCcw } from 'lucide-react'
+import { ArrowLeft, CheckCircle, XCircle, Trophy, RotateCcw, Sparkles, History } from 'lucide-react'
+import { Spinner } from '@/components/ui/spinner'
 
 const Quiz = () => {
   const { id } = useParams()
-  const { data, isLoading } = useGetQuiz(id)
+  const { data, isLoading, isError } = useGetQuiz(id)
+  const { data: attemptsData } = useGetQuizAttempts(id)
+  const { mutate: submitQuiz, isPending: isSubmitting } = useSubmitQuiz()
   const navigate = useNavigate()
 
   const [selectedAnswer, setSelectedAnswer] = useState({})
   const [showResult, setShowResult] = useState(false)
   const [score, setScore] = useState(0)
+  const [aiFeedback, setAiFeedback] = useState('')
 
   const handleSelectAnswer = (questionId, selectedOption) => {
     setSelectedAnswer(prev => ({
@@ -21,23 +25,29 @@ const Quiz = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault()
-    let correctCount = 0
-
-    data.quiz.questions.forEach(question => {
-      if (selectedAnswer[question._id] === question.correctOption) {
-        correctCount++
+    submitQuiz(
+      { id, answers: selectedAnswer },
+      {
+        onSuccess: (res) => {
+          setScore(res?.attempt?.score ?? 0)
+          setAiFeedback(res?.attempt?.aiFeedback || '')
+          setShowResult(true)
+        }
       }
-    })
-
-    setScore(correctCount)
-    setShowResult(true)
+    )
   }
 
   const handleRetake = () => {
     setShowResult(false)
     setSelectedAnswer({})
     setScore(0)
+    setAiFeedback('')
   }
+
+  const pastAttempts = attemptsData?.attempts || []
+  const bestPercentage = pastAttempts.length > 0
+    ? Math.max(...pastAttempts.map((a) => a.percentage))
+    : null
 
   const questions = data?.quiz?.questions || []
   const totalQuestions = questions.length
@@ -50,6 +60,26 @@ const Quiz = () => {
         <div className="text-center">
           <div className="w-16 h-16 border-4 border-slate-200 border-t-emerald-600 rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-slate-600 font-medium">Loading quiz...</p>
+        </div>
+      </div>
+    )
+  }
+
+  if (isError || !data?.quiz || totalQuestions === 0) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center px-4">
+        <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-8 max-w-md w-full text-center">
+          <h2 className="text-2xl font-bold text-slate-900 mb-2">Quiz Not Found</h2>
+          <p className="text-slate-600 mb-6">
+            This quiz doesn't belong to your account or hasn't been generated yet.
+          </p>
+          <button
+            onClick={() => navigate(-1)}
+            className="px-6 py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-semibold rounded-xl transition-all inline-flex items-center gap-2 cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            Go Back
+          </button>
         </div>
       </div>
     )
@@ -89,6 +119,19 @@ const Quiz = () => {
                   : '📚 Keep Learning!'}
               </p>
             </div>
+
+            {/* AI Weak-Topic Study Feedback */}
+            {aiFeedback && (
+              <div className="mx-8 mt-8 p-6 rounded-2xl bg-emerald-50 border border-emerald-200">
+                <div className="flex items-center gap-2 text-emerald-800 font-bold text-base mb-2">
+                  <Sparkles className="w-5 h-5 text-emerald-600" />
+                  <span>AI Personalized Study Feedback</span>
+                </div>
+                <p className="text-slate-700 text-sm leading-relaxed whitespace-pre-wrap">
+                  {aiFeedback}
+                </p>
+              </div>
+            )}
 
             {/* Answer Review */}
             <div className="p-8">
@@ -186,7 +229,9 @@ const Quiz = () => {
                 <ArrowLeft className="w-4 h-4" />
                 Back
               </button>
-              <h1 className="text-3xl font-black text-slate-900">{data?.quiz?.content || 'Quiz'}</h1>
+              <h1 className="text-3xl font-black text-slate-900">
+                {data?.quiz?.moduleId?.title || data?.quiz?.content || 'Module Quiz'}
+              </h1>
               <p className="text-slate-600 mt-2">
                 Answer all {totalQuestions} questions to complete the quiz
               </p>
@@ -205,6 +250,48 @@ const Quiz = () => {
                 </div>
               </div>
             </div>
+
+            {/* Past Attempts History */}
+            {pastAttempts.length > 0 && (
+              <div className="bg-white rounded-2xl shadow-md border border-slate-200 p-6 mb-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-2">
+                    <History className="w-5 h-5 text-emerald-600" />
+                    <h2 className="text-lg font-bold text-slate-900">
+                      Previous Attempts ({pastAttempts.length})
+                    </h2>
+                  </div>
+                  {bestPercentage !== null && (
+                    <span className="text-xs font-bold bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">
+                      Best Score: {bestPercentage}%
+                    </span>
+                  )}
+                </div>
+
+                <div className="space-y-3 max-h-64 overflow-y-auto pr-1">
+                  {pastAttempts.map((attempt, idx) => (
+                    <div
+                      key={attempt._id || idx}
+                      className="p-4 rounded-xl bg-slate-50 border border-slate-200"
+                    >
+                      <div className="flex items-center justify-between text-sm font-semibold text-slate-800">
+                        <span>
+                          Score: {attempt.score}/{attempt.totalQuestions} ({attempt.percentage}%)
+                        </span>
+                        <span className="text-xs text-slate-500 font-normal">
+                          {new Date(attempt.createdAt).toLocaleString()}
+                        </span>
+                      </div>
+                      {attempt.aiFeedback && (
+                        <p className="text-xs text-slate-600 mt-2 leading-relaxed whitespace-pre-wrap">
+                          {attempt.aiFeedback}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Questions */}
             <form onSubmit={handleSubmit} className="space-y-6">
@@ -253,16 +340,23 @@ const Quiz = () => {
               <div className="bg-white rounded-2xl shadow-lg border border-slate-200 p-6">
                 <button
                   type="submit"
-                  disabled={answeredCount < totalQuestions}
-                  className={`w-full py-4 rounded-xl font-bold text-white text-lg transition-all ${
-                    answeredCount < totalQuestions
+                  disabled={answeredCount < totalQuestions || isSubmitting}
+                  className={`w-full py-4 rounded-xl font-bold text-white text-lg transition-all flex items-center justify-center gap-2 ${
+                    answeredCount < totalQuestions || isSubmitting
                       ? 'bg-slate-300 cursor-not-allowed'
-                      : 'bg-emerald-600 hover:bg-emerald-700 hover:shadow-xl hover:-translate-y-0.5'
+                      : 'bg-emerald-600 hover:bg-emerald-700 hover:shadow-xl hover:-translate-y-0.5 cursor-pointer'
                   }`}
                 >
-                  {answeredCount < totalQuestions
-                    ? `Answer All Questions (${answeredCount}/${totalQuestions})`
-                    : 'Submit Quiz'}
+                  {isSubmitting ? (
+                    <>
+                      <Spinner />
+                      Grading & Generating AI Feedback...
+                    </>
+                  ) : answeredCount < totalQuestions ? (
+                    `Answer All Questions (${answeredCount}/${totalQuestions})`
+                  ) : (
+                    'Submit Quiz'
+                  )}
                 </button>
               </div>
             </form>

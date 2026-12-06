@@ -1,6 +1,5 @@
 import { Comment } from "../models/comment.model.js";
 import { Modules } from "../models/module.model.js";
-// import { Comment } from "../models/comment.model.js";
 export const createComment = async(req, res)=>{
     try {
         const moduleId = req.params.id;
@@ -48,5 +47,6 @@ export const createComment = async(req, res)=>{
         })
     } catch (error) {
         console.log(error)
+        return res.status(500).json({ message: error?.message || "Internal server error" })
     }
 }

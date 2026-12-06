@@ -1,27 +1,26 @@
 import mongoose from "mongoose";
 
-const orderSchema  = new mongoose.Schema({
-    user:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"User",
-        required:true
+const orderSchema = new mongoose.Schema({
+    user: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "User",
+        required: true
     },
-    course:{
-        type:mongoose.Schema.Types.ObjectId,
-        ref:"Course"
-
+    course: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Course"
     },
-
-    totalAmount:{
-        type:Number,
-        required:true
+    totalAmount: {
+        type: Number,
+        required: true
     },
-
-    stripeSessionId:{
-        type:String,
-        unique:true
+    razorpayOrderId: {
+        type: String,
+        unique: true
+    },
+    razorpayPaymentId: {
+        type: String
     }
-},{timestamps:true})
-
+}, { timestamps: true })
 
 export const Order = mongoose.model("Order", orderSchema)

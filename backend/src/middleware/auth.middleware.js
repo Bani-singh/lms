@@ -58,7 +58,15 @@ export const protectRoute = async (req, res, next) => {
 
 export const adminRoute = async (req, res, next) => {
   try {
-    if (req.user && req.user.email === ENV.ADMIN) {
+    const isAdmin = req.user && (
+      req.user.admin === true || 
+      req.user.email === ENV.ADMIN
+    )
+
+    if (isAdmin) {
+      if (req.user.email === ENV.ADMIN && !req.user.admin) {
+        await User.findByIdAndUpdate(req.user._id, { admin: true })
+      }
       next()
     } else {
       return res.status(403).json({

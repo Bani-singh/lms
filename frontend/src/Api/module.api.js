@@ -14,9 +14,9 @@ export const createModuleApi = async(payload)=>{
 
 
 export const getModuleApi = async(id)=>{
-    const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/module/getModuel/${id}`,
+    const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/module/getModule/${id}`,
          {
-            headers:{'Content-Type':'Application/json'},
+            headers:{'Content-Type':'application/json'},
             withCredentials:true
         },
     )
@@ -28,10 +28,16 @@ export const getModuleApi = async(id)=>{
 export const getCommentApi  = async(id)=>{
     const res = await axios.get(`${import.meta.env.VITE_BASE_URL}/module/comment/${id}`,
          {
-            headers:{'Content-Type':'Application/json'},
+            headers:{'Content-Type':'application/json'},
             withCredentials:true
         },
     )
+    return res.data
+}
 
+export const deleteModuleApi = async(moduleId)=>{
+    const res = await axios.delete(`${import.meta.env.VITE_BASE_URL}/module/deleteModule/${moduleId}`,
+        { withCredentials:true }
+    )
     return res.data
 }

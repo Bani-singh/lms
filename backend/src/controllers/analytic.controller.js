@@ -43,9 +43,10 @@ export const getAnalyitcsData= async()=>{
 export const getAnalyticsDataController=async(req,res)=>{
     try {
         const data = await getAnalyitcsData()
-        return res.status(201).json(data)
+        return res.status(200).json(data)
     } catch (error) {
         console.log(error)
+        return res.status(500).json({ message: error?.message || "Internal server error" })
     }
 }
 
@@ -127,8 +128,9 @@ export const getDailyAnalytcController=async(req,res)=>{
 
         const data = await dailyEnrollmentData(start, end)
 
-        return res.status(201).json(data)
+        return res.status(200).json(data)
     } catch (error) {
         console.log(error)
+        return res.status(500).json({ message: error?.message || "Internal server error" })
     }
 }

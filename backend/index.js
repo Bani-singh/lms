@@ -9,12 +9,22 @@ import quizRoute from './src/routes/quiz.route.js'
 import commentRoute from './src/routes/comment.route.js'
 import paymentRoute from './src/routes/payment.route.js'
 import analyticRoute from './src/routes/analytic.route.js'
+import tutorRoute from './src/routes/tutor.route.js'
 import cors from 'cors'
 
 const app = express()
 
 app.use(cors({
-    origin:ENV.CLIENT_URL,
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            origin === ENV.CLIENT_URL ||
+            /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+        ) {
+            return callback(null, true)
+        }
+        return callback(new Error('Not allowed by CORS'))
+    },
     credentials:true
 }))
 app.use(cookieParser())
@@ -30,6 +40,7 @@ app.use('/api/comment', commentRoute)
 
 app.use('/api/payment', paymentRoute)
 app.use('/api/analytic', analyticRoute)
+app.use('/api/tutor', tutorRoute)
 
 
 
